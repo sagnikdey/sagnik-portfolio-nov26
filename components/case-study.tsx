@@ -88,6 +88,41 @@ export function Figure({
   );
 }
 
+/**
+ * A framed demo video with a full-width heading and a mono caption.
+ * Click-to-play: no autoplay, and preload="none" so nothing but the poster loads until the visitor presses play.
+ */
+export function DemoVideo({
+  id, title, accent, src, poster, label, caption,
+}: { id: string; title: string; accent: string; src: string; poster: string; label: string; caption: string }) {
+  return (
+    <section aria-labelledby={id} className="container-page pt-16">
+      <h2 id={id} className="mb-6 text-title font-bold md:text-title-l">
+        {title} <span className="text-accent">{accent}</span>
+      </h2>
+      <figure className="border border-ink bg-surface">
+        <div className="bg-plate-dots p-2 md:p-8">
+          <video
+            src={src}
+            poster={poster}
+            controls
+            playsInline
+            muted
+            preload="none"
+            width={1920}
+            height={1080}
+            aria-label={label}
+            className="block aspect-video h-auto w-full border border-ink bg-ink shadow-back focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <a href={src}>Download the demo video (MP4) ↗</a>
+          </video>
+        </div>
+        <figcaption className="border-t border-ink px-4 py-3 font-mono text-caption text-ink-muted">{caption}</figcaption>
+      </figure>
+    </section>
+  );
+}
+
 /** Ink pull quote. One per screen height. */
 export function Callout({ children }: { children: React.ReactNode }) {
   return <blockquote className="bg-ink px-7 py-6 text-title text-inverse-text">{children}</blockquote>;
