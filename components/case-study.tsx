@@ -6,9 +6,9 @@ import { ProofBar } from "./proof-bar";
 
 type TagVariant = "fill" | "outline" | "accent-outline";
 
-/** Intro block for every case study: back link, optional preface (e.g. a demo video), tags, h1, lead + spec panel, proof bar. */
+/** Intro block for every case study: back link, tags, h1, lead + spec panel, proof bar. */
 export function CsIntro({
-  tag, title, accent, lead, spec, proof, preface,
+  tag, title, accent, lead, spec, proof,
 }: {
   tag: { label: string; variant: TagVariant };
   title: string;
@@ -16,12 +16,10 @@ export function CsIntro({
   lead: React.ReactNode;
   spec: { label: string; value: React.ReactNode }[];
   proof?: { value: string; label: string }[];
-  preface?: React.ReactNode;
 }) {
   return (
     <section aria-label="Introduction" className="container-page pt-14">
       <Link href="/work" className="font-mono text-label">← Work</Link>
-      {preface}
       <p className="mt-6 mb-5 flex flex-wrap items-center gap-2.5 font-mono text-label">
         <span>CASE STUDY</span>
         <Tag variant={tag.variant}>{tag.label}</Tag>
@@ -98,7 +96,7 @@ export function DemoVideo({
   id, title, accent, src, poster, label, caption,
 }: { id: string; title: string; accent: string; src: string; poster: string; label: string; caption: string }) {
   return (
-    <section aria-labelledby={id} className="mt-8">
+    <section aria-labelledby={id} className="container-page pt-16">
       <h2 id={id} className="mb-6 text-title font-bold md:text-title-l">
         {title} <span className="text-accent">{accent}</span>
       </h2>

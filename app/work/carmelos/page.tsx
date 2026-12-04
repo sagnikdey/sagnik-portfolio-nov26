@@ -30,17 +30,6 @@ export default function CarmelosCaseStudy() {
   return (
     <>
       <CsIntro
-        preface={
-          <DemoVideo
-            id="demo"
-            title="Case study too long? Watch a burrito go from"
-            accent="tap to pickup."
-            src="/videos/carmelos-demo.mp4"
-            poster="/videos/carmelos-demo-poster.jpg"
-            label="Carmelo’s demo, 3 minutes 47 seconds, silent with on-screen captions: a guest orders a burrito, the kitchen accepts and hands it over on the staff Live Orders board, then a tour of the admin tools."
-            caption="3:47 · NO SOUND, CAPTIONED · ORDER → KITCHEN → ADMIN"
-          />
-        }
         tag={{ label: "Concept · Real client", variant: "outline" }}
         title="Carmelo’s: from phone-only to"
         accent="ordering online."
@@ -72,6 +61,16 @@ export default function CarmelosCaseStudy() {
           { value: "141", label: "Dishes across 15 categories, run from the CMS" },
           { value: "2", label: "Heuristic reviews, each driving a redesign" },
         ]}
+      />
+
+      <DemoVideo
+        id="demo"
+        title="Case study too long? Watch a burrito go from"
+        accent="tap to pickup."
+        src="/videos/carmelos-demo.mp4"
+        poster="/videos/carmelos-demo-poster.jpg"
+        label="Carmelo’s demo, 3 minutes 47 seconds, silent with on-screen captions: a guest orders a burrito, the kitchen accepts and hands it over on the staff Live Orders board, then a tour of the admin tools."
+        caption="3:47 · NO SOUND, CAPTIONED · ORDER → KITCHEN → ADMIN"
       />
 
       <section aria-label="Cover" className="container-page pt-12">
