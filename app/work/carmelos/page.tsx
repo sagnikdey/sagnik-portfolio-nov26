@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Collage } from "@/components/collage";
 import { FlowPlayer, type FlowStep } from "@/components/flow-player";
 import {
-  CsIntro, CsSection, Prose, H3, NumberedCards, Figure, Callout, Ledger, Table, Diagram, SplitLists, NextCase,
+  CsIntro, CsSection, Prose, H3, NumberedCards, Figure, Callout, Ledger, Table, Diagram, SplitLists, NextCase, DemoVideo,
 } from "@/components/case-study";
 import { projects } from "@/content/site";
 
@@ -30,6 +30,17 @@ export default function CarmelosCaseStudy() {
   return (
     <>
       <CsIntro
+        preface={
+          <DemoVideo
+            id="demo"
+            title="Case study too long? Watch a burrito go from"
+            accent="tap to pickup."
+            src="/videos/carmelos-demo.mp4"
+            poster="/videos/carmelos-demo-poster.jpg"
+            label="Carmelo’s demo, 3 minutes 47 seconds, silent with on-screen captions: a guest orders a burrito, the kitchen accepts and hands it over on the staff Live Orders board, then a tour of the admin tools."
+            caption="3:47 · NO SOUND, CAPTIONED · ORDER → KITCHEN → ADMIN"
+          />
+        }
         tag={{ label: "Concept · Real client", variant: "outline" }}
         title="Carmelo’s: from phone-only to"
         accent="ordering online."

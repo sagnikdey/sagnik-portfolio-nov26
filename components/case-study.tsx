@@ -6,9 +6,9 @@ import { ProofBar } from "./proof-bar";
 
 type TagVariant = "fill" | "outline" | "accent-outline";
 
-/** Intro block for every case study: back link, tags, h1, lead + spec panel, proof bar. */
+/** Intro block for every case study: back link, optional preface (e.g. a demo video), tags, h1, lead + spec panel, proof bar. */
 export function CsIntro({
-  tag, title, accent, lead, spec, proof,
+  tag, title, accent, lead, spec, proof, preface,
 }: {
   tag: { label: string; variant: TagVariant };
   title: string;
@@ -16,10 +16,12 @@ export function CsIntro({
   lead: React.ReactNode;
   spec: { label: string; value: React.ReactNode }[];
   proof?: { value: string; label: string }[];
+  preface?: React.ReactNode;
 }) {
   return (
     <section aria-label="Introduction" className="container-page pt-14">
       <Link href="/work" className="font-mono text-label">← Work</Link>
+      {preface}
       <p className="mt-6 mb-5 flex flex-wrap items-center gap-2.5 font-mono text-label">
         <span>CASE STUDY</span>
         <Tag variant={tag.variant}>{tag.label}</Tag>
@@ -85,6 +87,41 @@ export function Figure({
       </div>
       <figcaption className="border-t border-ink px-4 py-3 font-mono text-caption text-ink-muted">{caption}</figcaption>
     </figure>
+  );
+}
+
+/**
+ * A framed demo video with a full-width heading and a mono caption.
+ * Click-to-play: no autoplay, and preload="none" so nothing but the poster loads until the visitor presses play.
+ */
+export function DemoVideo({
+  id, title, accent, src, poster, label, caption,
+}: { id: string; title: string; accent: string; src: string; poster: string; label: string; caption: string }) {
+  return (
+    <section aria-labelledby={id} className="mt-8">
+      <h2 id={id} className="mb-6 text-title font-bold md:text-title-l">
+        {title} <span className="text-accent">{accent}</span>
+      </h2>
+      <figure className="border border-ink bg-surface">
+        <div className="bg-plate-dots p-2 md:p-8">
+          <video
+            src={src}
+            poster={poster}
+            controls
+            playsInline
+            muted
+            preload="none"
+            width={1920}
+            height={1080}
+            aria-label={label}
+            className="block aspect-video h-auto w-full border border-ink bg-ink shadow-back focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <a href={src}>Download the demo video (MP4) ↗</a>
+          </video>
+        </div>
+        <figcaption className="border-t border-ink px-4 py-3 font-mono text-caption text-ink-muted">{caption}</figcaption>
+      </figure>
+    </section>
   );
 }
 
