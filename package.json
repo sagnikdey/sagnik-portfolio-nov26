@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/analytics-migrate.mjs --if-configured && next build",
     "start": "next start",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/analytics-migrate.mjs"
   },

@@ -12,7 +12,8 @@ Google Analytics and Vercel Speed Insights are unchanged and keep running alongs
    - `ANALYTICS_SECRET`: 32+ random characters (`openssl rand -base64 48`)
    - Optional: `ANALYTICS_TIMEZONE` (default `America/Chicago`), `ANALYTICS_RETENTION_DAYS` (default `90`),
      `ANALYTICS_SITE_ORIGIN` (default `https://sagnikdey.com`)
-3. **Migrate:** `vercel env pull .env.local` then `npm run db:migrate`.
+3. **Migrate:** automatic: `npm run build` applies pending migrations when `DATABASE_URL` is set (idempotent).
+   Manual alternative: `vercel env pull .env.local` then `npm run db:migrate`.
 4. **Recommended:** Vercel → Firewall → add a rate-limit rule for `/api/analytics/login` and `/api/analytics/collect`.
 5. Merge the `analytics` branch and deploy.
 

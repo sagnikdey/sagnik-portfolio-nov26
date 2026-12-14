@@ -4,6 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 const url = process.env.DATABASE_URL;
+if (!url && process.argv.includes("--if-configured")) {
+  console.log("analytics: DATABASE_URL not set, skipping migrations");
+  process.exit(0);
+}
 if (!url) {
   console.error("DATABASE_URL is not set. Run `vercel env pull .env.local` and `node --env-file=.env.local scripts/analytics-migrate.mjs`.");
   process.exit(1);
