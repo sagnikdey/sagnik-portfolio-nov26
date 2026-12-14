@@ -10,7 +10,7 @@ export function CopyEmail({ email, className }: { email: string; className?: str
     setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <button type="button" onClick={copy} className={className}>
+    <button type="button" onClick={copy} className={className} data-analytics="copy-email">
       <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
     </button>
   );
